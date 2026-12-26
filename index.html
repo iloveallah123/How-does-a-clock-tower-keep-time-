@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How does a clock tower keep time?</title>
+<link rel="stylesheet" href="style.css">
+<svg class="sky" width="100%" height="100%" aria-hidden="true">
+ <defs>
+  <path id="cloud" fill="white" opacity=".78" d="M0 72Q2 45 36 47C33 4 102 -22 124 33Q161 16 175 54Q206 51 210 72Z"/>
+  <path id="bird" fill="none" stroke="#345283" stroke-width="3" stroke-linecap="round" d="M0 0q10 -1 15 8q3 -10 15 -13"/>
+ </defs>
+ <use href="#cloud" x="-4%" y="19%"/><use href="#cloud" x="37%" y="5%"/>
+ <use href="#cloud" x="91%" y="22%"/><use href="#cloud" x="29%" y="58%"/>
+ <use href="#bird" x="12%" y="15%"/><use href="#bird" x="9%" y="12%"/><use href="#bird" x="85%" y="9%"/>
+</svg>
+<svg class="land" viewBox="0 0 1400 200" preserveAspectRatio="none" aria-hidden="true">
+ <path fill="#92cf95" d="M0 45Q250 130 450 96T950 128Q1150 132 1400 20V200H0"/>
+ <path fill="#71b882" d="M0 105Q200 55 560 145T1400 86V200H0"/>
+ <path fill="#a5d969" d="M0 170Q350 65 800 165Q1100 210 1400 127V200H0"/>
+ <g fill="#559f66"><path id="bush" d="M-10 200V85Q30 57 51 112Q104 82 125 153Q156 135 175 200Z"/>
+ <use href="#bush" transform="translate(1400 10) scale(-1 1)"/></g>
+</svg>
+<main>
+<section class="tower" aria-label="Choose a clock part">
+<svg viewBox="0 0 400 800" fill="#ffce87" stroke="#222550" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+ <defs>
+  <pattern id="brick" width="90" height="53" patternUnits="userSpaceOnUse">
+   <rect width="90" height="53" fill="#ffda97" stroke="none"/>
+   <path stroke="#efb16e" stroke-width="2" d="M0 1H90M0 27H90M12 1V27M57 27V53"/>
+   <path stroke="none" fill="#f7bf7b" d="M15 4h39v20H15Z"/>
+  </pattern>
+ </defs>
+ <path d="M200 90V10"/><path fill="#ed246b" d="M200 14C230 0 246 35 281 19L267 36L279 53C245 67 229 34 200 49Z"/>
+ <circle cx="200" cy="9" r="6" fill="gold"/>
+ <path fill="url(#brick)" d="M78 210H322V820H78Z"/>
+ <path fill="#df905c" stroke="none" d="M80 213H320V233H80ZM80 472H320V490H80Z"/>
+ <path fill="#377ddb" d="M200 68L356 202H44Z"/>
+ <path fill="#2451a8" stroke="none" d="M201 72L350 200H263Z"/>
+ <path fill="none" stroke="#254587" stroke-width="3" d="M200 73L134 199M200 73L265 199M161 104H239M124 136H276M86 169H314"/>
+ <rect x="40" y="199" width="320" height="19" rx="5" fill="#254988"/>
+ <rect x="61" y="219" width="278" height="12" rx="3" fill="#fff1c8"/>
+ <circle cx="200" cy="342" r="103" fill="#ce804e" stroke="none"/>
+ <circle cx="200" cy="337" r="102" fill="#3272c9"/>
+ <circle cx="200" cy="337" r="92" fill="#fffbed"/>
+ <g id="dial"></g>
+ <path id="hour" stroke-width="10" d="M200 343V290"/>
+ <path id="minute" stroke-width="6" d="M200 347V270"/>
+ <circle cx="200" cy="337" r="9" fill="#ffce36"/>
+ <rect x="57" y="449" width="286" height="20" rx="4" fill="#fff1c8"/>
+ <rect x="68" y="469" width="264" height="10" rx="2" fill="#e59159"/>
+ <rect x="103" y="501" width="194" height="270" rx="16" fill="#354273"/>
+ <path stroke="#202849" stroke-width="10" d="M112 752V518Q112 510 121 510H284"/>
+ <path stroke="#ffdd90" d="M200 502V558"/><path id="cable" stroke="#ffdd90" d="M137 564V603"/>
+ <g id="weight"><rect x="121" y="603" width="32" height="60" rx="7" fill="#ed9541"/><path stroke="#ffdc80" d="M130 613V650"/></g>
+ <g id="pendulum">
+  <path id="rod" stroke="#ffdb71" stroke-width="9" d="M225 590V705"/>
+  <g id="bob"><circle r="27" fill="#ffc337"/><path stroke="#fff39b" stroke-width="6" d="M-16 -3Q-14 -14 -4 -16"/></g>
+ </g>
+ <g id="big"></g><g id="small"></g>
+ <rect x="59" y="787" width="282" height="24" rx="4" fill="#fff1c8"/>
+</svg>
+<button class="pin" aria-label="Clock face">1</button>
+<button class="pin" aria-label="Gears">2</button>
+<button class="pin" aria-label="Pendulum">3</button>
+<button class="pin" aria-label="Weight">4</button>
+</section>
+<section class="lesson">
+<h1>How does a clock<br>tower keep time?</h1>
+<article>
+<div aria-live="polite">
+<strong id="count"></strong>
+<h2></h2>
+<p></p>
+</div>
+<div id="experiment"></div>
+<footer>
+<button id="pause">Ⅱ &nbsp; Pause</button>
+<button id="next">Next part →</button>
+</footer>
+</article>
+</section>
+</main>
+<script src="clock.js"></script>
+</html>

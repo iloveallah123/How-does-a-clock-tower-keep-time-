@@ -1,0 +1,65 @@
+* {box-sizing:border-box}
+body {
+ margin:0; background:#d4efff; color:#1c2044;
+ font: 19px/1.45 "Avenir Next",system-ui,sans-serif;
+ position:relative;
+}
+.sky,.land {position:absolute;bottom:0;width:100%;z-index:-1}
+.land {height:24vh}
+main {
+ width:min(1120px,94%); margin:auto; min-height:100svh;
+ display:flex;align-items:center;justify-content:space-around;
+}
+.tower {position:relative; width:min(42%,49svh);align-self:flex-end}
+.tower svg {display:block;width:100%}
+button {
+ cursor:pointer; font:inherit;font-weight:800; color:inherit;
+ border:2px solid #1c2044;background:white;border-radius:11px;
+ padding:9px 19px;box-shadow:3px 4px #222458;
+}
+button:hover {filter:brightness(.95);translate:0 -2px}
+button:active {translate:2px 3px;box-shadow:none}
+.pin {
+ position:absolute;transform:translate(-50%,-50%);padding:0;
+ width:clamp(34px,5.4vh,48px);aspect-ratio:1;border-radius:50%;
+ color:#276ac4;font-size:22px;
+}
+.pin:nth-of-type(1){left:76%;top:39%}
+.pin:nth-of-type(2){left:74%;top:69%}
+.pin:nth-of-type(3){left:74%;top:89%}
+.pin:nth-of-type(4){left:26%;top:80%}
+.pin[aria-pressed=true],#next {background:#e41168;color:white}
+.pin[aria-pressed=true]{outline:4px solid white}
+.lesson {width:51%;padding:44px 0 70px}
+h1 {
+ font:1000 min(4.38vw,55px)/1.14 "Arial Black",system-ui,sans-serif;
+ letter-spacing:-.045em;text-align:center;color:white;
+ -webkit-text-stroke:.18em #2c71ce;paint-order:stroke fill;
+ text-shadow:0 .09em #2c71ce;margin:0 0 36px;
+ transform:rotate(-2deg)
+}
+h1 span {display:inline-block}
+article {
+ margin:auto;width:94%;background:white;border:2.5px solid;
+ box-shadow:7px 8px #23215c;border-radius:18px;
+ padding:clamp(20px,2.5vw,36px)
+}
+strong {color:#d50d62;font-weight:800;font-size:17px}
+h2 {font-size:1.85em;letter-spacing:-.04em;line-height:1.14;margin:6px 0 12px;color:#246bc9}
+p {margin:0 0 20px}
+#experiment {background:#edf7ff;padding:14px 18px;border-radius:12px;font-weight:700;font-size:17px}
+label,footer {display:flex;justify-content:space-between;align-items:center}
+output {color:#215fb6;font-variant-numeric:tabular-nums}
+input {display:block;width:100%;margin:12px 0 3px;accent-color:#296fd0;cursor:pointer}
+footer {border-top:3px dashed #cbe7fc;margin-top:24px;padding-top:21px}
+@media(max-width:800px){
+ main {display:grid;grid-template-columns:100%;justify-items:center;padding:26px 0 55px}
+ .lesson {display:contents}
+ h1 {grid-row:1;font-size:min(8.5vw,46px);margin-bottom:22px}
+ .tower {width:min(54vw,225px)}
+ article {max-width:510px;padding:20px}
+ body {font-size:16px}
+ button {padding:9px 12px}
+ .land {height:145px;bottom:auto;top:calc(min(54vw,225px) * 2 + min(20vw,108px) - 85px)}
+ .sky {height:450px;top:40px}
+}
